@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Hyperparameters follow the training and network-architecture tables in the paper appendix.
+
+scenario_name="mp_release"
+substrate_name="commons_harvest__open"
+reputation_model="attention"
+seed=1
+n_rollout_threads=1
+total_timesteps=20000000
+episode_length=512
+n_steps=512
+d_mini_batch=128
+r_mini_batch=128
+dilemma_lr=3e-4
+repu_lr=3e-4
+features_dim=32
+gru_hidden_size=32
+dilemma_n_epochs=3
+repu_n_epochs=3
+
+dilemma_ent_coef=0.01
+repu_ent_coef=0.01
+hidden_size=32
+# The behaviour and evaluation policies start with equal update frequency;
+# the behaviour policy is then updated increasingly often (0.5 -> 1.0).
+initial_dilemma_train_freq=0.5
+dilemma_train_freq=1.0
+
+cmd=(
+  python ../train/train_mp.py
+  --cuda
+  --scenario_name "${scenario_name}"
+  --substrate_name "${substrate_name}"
+  --reputation_model "${reputation_model}"
+  --seed "${seed}"
+  --n_rollout_threads "${n_rollout_threads}"
+  --total_timesteps "${total_timesteps}"
+  --episode_length "${episode_length}"
+  --n_steps "${n_steps}"
+  --d_mini_batch "${d_mini_batch}"
+  --r_mini_batch "${r_mini_batch}"
+  --dilemma_lr "${dilemma_lr}"
+  --repu_lr "${repu_lr}"
+  --features_dim "${features_dim}"
+  --gru_hidden_size "${gru_hidden_size}"
+  --dilemma_n_epochs "${dilemma_n_epochs}"
+  --repu_n_epochs "${repu_n_epochs}"
+  --dilemma_ent_coef "${dilemma_ent_coef}"
+  --repu_ent_coef "${repu_ent_coef}"
+  --hidden_size "${hidden_size}"
+  --dynamic_training
+  --initial_dilemma_train_freq "${initial_dilemma_train_freq}"
+  --dilemma_train_freq "${dilemma_train_freq}"
+)
+
+"${cmd[@]}"
