@@ -1,6 +1,6 @@
 # Learning to Cooperate with Emergent Reputation and Consequence Reasoning
 
-Tianyu Ren, Xuan Yao, Yujie He, Xiao-Jun Zeng, Fernando P. Santos · AAAI 2027
+Tianyu Ren, Xuan Yao, Yujie He, Xiao-Jun Zeng, Fernando P. Santos · AAAI 2027 · [arXiv](https://arxiv.org/abs/2612.12999)
 
 ![LERC framework](assets/framework.png)
 
